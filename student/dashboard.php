@@ -5,7 +5,7 @@ session_start();
 // Student name (will come from login later)
 $studentName = $_SESSION['student_name'] ?? 'Student';
 
-// Temporary courses (until database is ready)
+// TTemporary courses (until database is ready)
 $courses = $_SESSION['student_courses'] ?? [
     ["name" => "Web Development", "status" => "Ongoing"],
     ["name" => "Python Programming", "status" => "Completed"],
