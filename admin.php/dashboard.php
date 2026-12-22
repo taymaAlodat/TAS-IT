@@ -14,20 +14,35 @@ $enrollments = $pdo->query("SELECT COUNT(*) FROM enrollments")->fetchColumn();
 <meta charset="UTF-8">
 <title>لوحة المدير - TAS-IT</title>
 <link rel="stylesheet" href="../style.css">
+<style>
+body { background: #f4f6f9; font-family: Arial; }
+.admin-box { background: #0f2b4c; color: white; padding: 20px; border-radius: 12px; margin: 20px; }
+.cards { display: flex; gap: 15px; margin: 20px; }
+.card { background: white; padding: 20px; border-radius: 12px; flex: 1; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.card b { color: #f5a623; font-size: 28px; display: block; }
+.btn { background: #f5a623; color: #0f2b4c; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; margin: 5px; }
+</style>
 </head>
 <body>
+<?php include "../includes/header.php"; ?>
+
+<div class="admin-box">
 <h1>لوحة تحكم المدير</h1>
 <p>أهلاً فيك، <?php echo $_SESSION['name']; ?></p>
-
-<div>
-    <p>عدد الطلاب: <?php echo $students; ?></p>
-    <p>عدد المدربين: <?php echo $instructors; ?></p>
-    <p>عدد الدورات: <?php echo $courses; ?></p>
-    <p>عدد التسجيلات: <?php echo $enrollments; ?></p>
 </div>
 
-<a href="manage_users.php">إدارة المستخدمين</a> |
-<a href="manage_courses.php">إدارة الدورات</a> |
-<a href="../index.php">الرئيسية</a>
+<div class="cards">
+<div class="card"><b><?php echo $students; ?></b>عدد الطلاب</div>
+<div class="card"><b><?php echo $instructors; ?></b>عدد المدربين</div>
+<div class="card"><b><?php echo $courses; ?></b>عدد الدورات</div>
+<div class="card"><b><?php echo $enrollments; ?></b>عدد التسجيلات</div>
+</div>
+
+<div style="margin:20px">
+<a class="btn" href="manage_users.php">إدارة المستخدمين</a>
+<a class="btn" href="manage_courses.php">إدارة الدورات</a>
+</div>
+
+<?php include "../includes/footer.php"; ?>
 </body>
 </html>
