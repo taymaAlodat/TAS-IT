@@ -1,0 +1,108 @@
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background-color: #f4f6f9;
+}
+
+/* Sidebar */
+
+.sidebar {
+width: 220px;
+height: 100vh;
+background-color: #243b55;
+position: fixed;
+padding: 20px;
+box-sizing: border-box;
+color: white;
+}
+
+.sidebar h2 {
+text-align: center;
+margin-bottom: 40px;
+}
+
+.sidebar a {
+display: block;
+color: white;
+text-decoration: none;
+padding: 13px;
+margin-bottom: 10px;
+border-radius: 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+background-color: #3d6388;
+}
+
+/* Main content */
+.main {
+margin-left: 220px;
+padding: 30px;
+}
+
+.welcome {
+background-color: white;
+padding: 25px;
+border-radius: 10px;
+margin-bottom: 25px;
+}
+
+.welcome h1 {
+color: #243b55;
+}
+
+/* Statistics cards */
+.cards {
+display: flex;
+gap: 20px;
+margin-bottom: 30px;
+}
+
+.card {
+background-color: white;
+padding: 20px;
+border-radius: 10px;
+flex: 1;
+text-align: center;
+}
+
+.card h2 {
+color: #2874a6;
+font-size: 30px;
+}
+
+/* Courses section */
+.courses {
+background-color: white;
+padding: 25px;
+border-radius: 10px;
+}
+
+.course {
+padding: 15px;
+border-bottom: 1px solid #ddd;
+}
+
+.status {
+color: #287a50;
+font-weight: bold;
+}
+
+/* Mobile design */
+@media (max-width: 700px) {
+.sidebar {
+    width: 150px;
+}
+
+.main {
+    margin-left: 150px;
+    padding: 15px;
+}
+
+.cards {
+    flex-direction: column;
+}
+}
+

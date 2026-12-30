@@ -1,0 +1,21 @@
+TAS IT TRAINING CENTER - LOCAL SETUP
+
+1. Start Apache and MySQL in XAMPP.
+2. Copy the TAS_IT_TRAINING_CENTER folder into C:\\xampp\\htdocs.
+3. Open http://localhost/phpmyadmin and import tas_it.sql.
+4. Confirm the database name is tas_it. If your MySQL root account has a password, update includes/db_connection.php.
+5. Open http://localhost/TAS_IT_TRAINING_CENTER/index.php.
+
+ACCOUNT FLOW
+- Create Account inserts a new users row and hashes the password using password_hash().
+- New public registrations receive the student role.
+- Login checks the email and password using password_verify(), creates a session, then redirects by role:
+  student -> student/dashboard.php
+  instructor -> instructor/dashboard.php
+  admin -> admin.php/dashboard.php
+- To make an instructor or admin account, first register normally, then change that user's role in phpMyAdmin (users.role) to instructor or admin. Do not let public visitors choose admin/instructor roles.
+
+IMPORTANT
+- The included sample admin row in tas_it.sql uses a pre-existing bcrypt hash. If you do not know its matching password, create a new account and change its role to admin in phpMyAdmin.
+- Some dashboard statistics and course lists are still demonstration data; this package fixes authentication, registration, role routing, and public-page navigation, but does not yet implement real course enrollment or instructor/course assignment workflows.
+- The existing database schema has users, courses, and enrollments. Student registration only creates the user record; it does not automatically enroll the student in a course.
